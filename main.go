@@ -17,12 +17,13 @@ func Simulateur(consommation float64, m *Batterie) {
 	m.temps++
 	m.tension -= 0.1
 	m.temperature += 0.5
-	fmt.Printf("%v C, %v V, %v c, %v s\n", m.charge, m.tension, m.temperature, m.temps)
 }
 
 func main() {
 	batterie := Batterie{5000, 3500, 12, 25, 0}
+	fmt.Printf("%v C, %v V, %v c, %v s\n", batterie.charge, batterie.tension, batterie.temperature, batterie.temps)
 	for i := 0; i < 5; i++ {
 		Simulateur(250, &batterie)
 	}
+	fmt.Printf("%v C, %v V, %v c, %v s\n", batterie.charge, batterie.tension, batterie.temperature, batterie.temps)
 }
